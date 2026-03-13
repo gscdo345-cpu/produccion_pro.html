@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Control de Producción</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+}
+
+h1{
+font-size:50px;
+}
+
+#reloj{
+font-size:28px;
+margin-bottom:20px;
+}
+
+.grid{
+
+display:grid;
+grid-template-columns: repeat(3,1fr);
+gap:20px;
+padding:30px;
+
+}
+
+.estacion{
+
+border-radius:12px;
+padding:25px;
+font-size:28px;
+
+}
+
+.rojo{background:#ef4444;}
+.naranja{background:#f59e0b;}
+.verde{background:#22c55e;}
+
+.info{
+
+font-size:18px;
+margin-top:10px;
+
+}
+
+button{
+
+margin:5px;
+padding:10px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+
+}
+
+canvas{
+
+max-width:600px;
+margin:auto;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<h1>GALLEGOS TRAILERS</h1>
+<h2>INGENIERÍA DE PROCESOS</h2>
+<h2>ÁREA HABILITADO</h2>
+
+<div id="reloj"></div>
+
+<div class="grid" id="panel"></div>
+
+<h2>Eficiencia por estación</h2>
+
+<canvas id="grafica"></canvas>
+
+
+<script>
+
+function reloj(){
+
+document.getElementById("reloj").innerText =
+new Date().toLocaleString();
+
+}
+
+setInterval(reloj,1000);
+
+
+const estaciones=[
+
+"PROGRAMACIÓN",
+"PANTÓGRAFO",
+"PULIDO LIENZOS",
+"SEAMER",
+"ROLADORA",
+"DOBLADORA",
+"ABOMBADORA",
+"CEJADORA",
+"ROLADORA PERFILES"
+
